@@ -2,6 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
+const courseRoutes = require('./routes/courseRoutes');
 
 // Load env vars
 dotenv.config();
@@ -16,6 +17,8 @@ app.use(express.json());
 
 // Enable CORS
 app.use(cors());
+
+app.use('/api/courses', courseRoutes);
 
 // Basic health check route
 app.get('/', (req, res) => {
