@@ -1,6 +1,7 @@
 const Course = require('../models/Course');
 const Module = require('../models/Module');
 const Lesson = require('../models/Lesson');
+const aiService = require('../services/aiService');
 
 // @desc    Get a single course with all its modules and lessons
 // @route   GET /api/courses/:id
@@ -27,44 +28,50 @@ exports.getCourseById = async (req, res) => {
 exports.generateCourse = async (req, res) => {
   try {
     const { topic, userId } = req.body;
+    console.log("at generate course");
 
-    // 1. Create the Course (Main shell)
-    const newCourse = new Course({
-      title: `Mastering ${topic}`,
-      description: `A deep dive into ${topic}.`,
+    // 1. Call AI Service
+    const aiData = await aiService.generateCourseContent(topic);
+
+    // 2. Create Course Shell
+    const newCourse = await Course.create({
+      title: aiData.title,
+      description: aiData.description,
       creator: userId || "guest_user",
-      tags: [topic, 'Education']
+      tags: [topic]
     });
-    await newCourse.save();
 
-    // 2. Create a Mock Module
-    const newModule = new Module({
-      title: "Module 1: Getting Started",
-      course: newCourse._id
-    });
-    await newModule.save();
+    // 3. Loop through modules and lessons
+    for (const moduleData of aiData.modules) {
+      const newModule = await Module.create({
+        title: moduleData.title,
+        course: newCourse._id
+      });
 
-    // 3. Create a Mock Lesson
-    const newLesson = new Lesson({
-      title: "Lesson 1: Introduction",
-      content: ["This is a paragraph about " + topic, "Here is some code context"],
-      module: newModule._id
-    });
-    await newLesson.save();
+      for (const lessonData of moduleData.lessons) {
+        const newLesson = await Lesson.create({
+          title: lessonData.title,
+          content: lessonData.content,
+          isEnriched: true,
+          module: newModule._id
+        });
+        
+        // Push lesson ID to module
+        newModule.lessons.push(newLesson._id);
+      }
+      await newModule.save();
 
-    // 4. Link everything back up (Normalization requirement)
-    newModule.lessons.push(newLesson._id);
-    await newModule.save();
-
-    newCourse.modules.push(newModule._id);
+      // Push module ID to course
+      newCourse.modules.push(newModule._id);
+    }
     await newCourse.save();
 
     res.status(201).json({
       success: true,
-      courseId: newCourse._id,
-      message: "Course shell generated successfully"
+      data: newCourse
     });
   } catch (error) {
-    res.status(500).json({ success: false, error: error.message });
+    console.error(error);
+    res.status(500).json({ success: false, message: "AI Generation failed." });
   }
 };
