@@ -75,7 +75,7 @@ export default function CourseView() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {course.modules.map((module) => (
               <div key={module._id} className="p-5 border border-gray-100 rounded-xl bg-gray-50 flex gap-4">
-                <CheckCircle className="w-6 h-6 text-green-500 flex-shrink-0" />
+                <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
                 <div>
                   <h4 className="font-bold text-gray-900">{module.title}</h4>
                   <p className="text-sm text-gray-500">{module.lessons.length} Lessons</p>

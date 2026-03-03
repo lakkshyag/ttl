@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@media print {
+  nav, aside, .no-print { display: none !important; }
+  main { width: 100% !important; margin: 0 !important; }
+}
