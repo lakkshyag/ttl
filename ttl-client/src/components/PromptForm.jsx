@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sparkles, Loader2 } from 'lucide-react';
+import { useAuth0 } from '@auth0/auth0-react';
 import api from '../utils/api';
 
 export default function PromptForm() {
@@ -8,27 +9,46 @@ export default function PromptForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { getAccessTokenSilently, isAuthenticated, loginWithRedirect } = useAuth0();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!topic.trim()) return;
+
+    if (!isAuthenticated) {
+      loginWithRedirect();
+      return;
+    }
 
     setLoading(true);
     setError('');
 
     try {
       // POST to your backend generate route
-      const response = await api.post('/courses/generate', { 
-        topic,
-        userId: 'guest_user' // We'll swap this with Auth0 later
+      const token = await getAccessTokenSilently({
+        authorizationParams: {
+          audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+        },
       });
 
+      const response = await api.post('/courses/generate', 
+        { topic }, // Backend now gets userId from the token, so we don't need to send it in the body!
+        { 
+          headers: { 
+            Authorization: `Bearer ${token}` 
+          } 
+        }
+      );
       // Redirect to the Course View using the ID returned by MongoDB
       const courseId = response.data.data._id;
       navigate(`/course/${courseId}`);
     } catch (err) {
-      setError('AI generation failed. Please try a different topic.');
-      console.error(err);
+      if (err.response?.status === 401) {
+        setError('Session expired or unauthorized. Please log in again.');
+      } else {
+        setError('AI generation failed. Please try a different topic.');
+      }
+      console.error("Submission Error:", err);
     } finally {
       setLoading(false);
     }
