@@ -5,7 +5,7 @@ const ai = new GoogleGenAI({});
 exports.generateCourseContent = async (topic) => {
   try {
     const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview", // Use the stable Gemini 3 Flash model
+      model: "gemini-2.5-flash", // Use the stable Gemini 3 Flash model
       contents: [{
         role: "user",
         parts: [{
