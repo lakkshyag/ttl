@@ -27,9 +27,9 @@ exports.getCourseById = async (req, res) => {
 
 exports.generateCourse = async (req, res) => {
   try {
-    const { topic, userId } = req.body;
-    console.log("at generate course");
-
+    const { topic } = req.body;
+    const userId = req.auth.payload.sub;
+    
     // 1. Call AI Service
     const aiData = await aiService.generateCourseContent(topic);
 
