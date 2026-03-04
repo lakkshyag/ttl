@@ -31,7 +31,7 @@ exports.generateCourse = async (req, res) => {
     const userId = req.auth.payload.sub;
     
     // 1. Call AI Service
-    const aiData = await aiService.generateCourseContent(topic);
+    const aiData = await aiService.generateSyllabus(topic);
 
     // 2. Create Course Shell
     const newCourse = await Course.create({

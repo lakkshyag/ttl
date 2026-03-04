@@ -1,12 +1,15 @@
 import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FileDown, ArrowLeft, Languages, BookOpen } from 'lucide-react';
+import LessonRenderer from '../components/LessonRenderer';
 import api from '../utils/api';
+
 
 export default function LessonView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState(null);
+  const [loading, setLoading] = useState(true);
   const lessonRef = useRef();
 
   useEffect(() => {
@@ -17,11 +20,32 @@ export default function LessonView() {
     fetchLesson();
   }, [id]);
 
-    const downloadPDF = async () => {
-        window.print();
+  useEffect(() => {
+    const fetchLesson = async () => {
+      setLoading(true);
+      try {
+        const res = await api.get(`/lessons/${id}`);
+        setLesson(res.data.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
     };
+    fetchLesson();
+  }, [id]);
 
-  if (!lesson) return <div className="p-10 animate-pulse">Loading Lesson...</div>;
+  const downloadPDF = async () => {
+    window.print();
+  };
+
+  if (loading) return (
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <Loader2 className="animate-spin text-purple-600 w-12 h-12 mb-4" />
+      <h2 className="text-xl font-bold">AI is writing this lesson...</h2>
+      <p className="text-gray-500">Wait karlo, CHT (Convex Hull Trick) seekhna hai na?</p>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
@@ -52,8 +76,8 @@ export default function LessonView() {
             {lesson.content.map((block, index) => (
               <div key={index} className={index === 1 ? "bg-purple-50 p-6 rounded-xl border-l-4 border-purple-400 italic" : ""}>
                 {index === 1 && (
-                  <div className="flex items-center gap-2 text-purple-700 font-bold mb-2 text-sm uppercase tracking-wider">
-                    <Languages size={16} /> Hinglish Explanation
+                  <div ref={lessonRef} className="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
+                    <LessonRenderer content={lesson.content} />
                   </div>
                 )}
                 {block}
