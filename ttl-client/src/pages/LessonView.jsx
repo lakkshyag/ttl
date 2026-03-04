@@ -1,24 +1,14 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { FileDown, ArrowLeft, Languages, BookOpen } from 'lucide-react';
+import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added Loader2
 import LessonRenderer from '../components/LessonRenderer';
 import api from '../utils/api';
-
 
 export default function LessonView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
-  const lessonRef = useRef();
-
-  useEffect(() => {
-    const fetchLesson = async () => {
-      const res = await api.get(`/lessons/${id}`);
-      setLesson(res.data.data);
-    };
-    fetchLesson();
-  }, [id]);
 
   useEffect(() => {
     const fetchLesson = async () => {
@@ -27,7 +17,7 @@ export default function LessonView() {
         const res = await api.get(`/lessons/${id}`);
         setLesson(res.data.data);
       } catch (err) {
-        console.error(err);
+        console.error("Failed to fetch lesson", err);
       } finally {
         setLoading(false);
       }
@@ -35,22 +25,21 @@ export default function LessonView() {
     fetchLesson();
   }, [id]);
 
-  const downloadPDF = async () => {
-    window.print();
-  };
+  const downloadPDF = () => window.print();
 
   if (loading) return (
     <div className="flex flex-col items-center justify-center min-h-screen">
       <Loader2 className="animate-spin text-purple-600 w-12 h-12 mb-4" />
-      <h2 className="text-xl font-bold">AI is writing this lesson...</h2>
-      <p className="text-gray-500">Wait karlo, CHT (Convex Hull Trick) seekhna hai na?</p>
+      <h2 className="text-xl font-bold text-gray-800">AI is writing this lesson...</h2>
+      <p className="text-gray-500 mt-2 italic">Wait karlo, CHT (Convex Hull Trick) seekhna hai na?</p>
     </div>
   );
 
+  if (!lesson) return <div className="p-10 text-center">Lesson not found.</div>;
+
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      {/* Top Navigation Bar */}
-      <nav className="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10 flex justify-between items-center">
+      <nav className="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10 flex justify-between items-center no-print">
         <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-600 hover:text-purple-600 font-medium">
           <ArrowLeft size={18} /> Back to Course
         </button>
@@ -62,27 +51,22 @@ export default function LessonView() {
         </button>
       </nav>
 
-      {/* Lesson Content Container */}
       <main className="max-w-3xl mx-auto mt-10 px-6">
-        <div ref={lessonRef} className="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
-          <header className="mb-8 border-b border-gray-100 pb-6">
-            <h1 className="text-3xl font-black text-gray-900 mb-2">{lesson.title}</h1>
-            <div className="flex items-center gap-2 text-purple-600 font-semibold text-sm">
-              <BookOpen size={16} /> Structured Learning Path
+        <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+          <header className="mb-10 border-b border-gray-100 pb-8">
+            <h1 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">{lesson.title}</h1>
+            <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
+              <BookOpen size={16} /> <span>Personalized Learning Path</span>
             </div>
           </header>
 
-          <div className="space-y-6 text-gray-700 leading-relaxed text-lg">
-            {lesson.content.map((block, index) => (
-              <div key={index} className={index === 1 ? "bg-purple-50 p-6 rounded-xl border-l-4 border-purple-400 italic" : ""}>
-                {index === 1 && (
-                  <div ref={lessonRef} className="bg-white p-10 rounded-2xl shadow-sm border border-gray-100">
-                    <LessonRenderer content={lesson.content} />
-                  </div>
-                )}
-                {block}
-              </div>
-            ))}
+          {/* This component handles all the complex block rendering */}
+          <LessonRenderer content={lesson.content} />
+          
+          <div className="mt-16 pt-8 border-t border-gray-100 text-center">
+            <p className="text-sm text-gray-400 italic">
+              "Logic will get you from A to B. Imagination will take you everywhere." — AI Teacher
+            </p>
           </div>
         </div>
       </main>
