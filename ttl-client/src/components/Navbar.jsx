@@ -10,7 +10,6 @@ export default function Navbar() {
   }
 
   return (
-    // <nav className="flex justify-between items-center p-4 bg-white border-b border-gray-100 px-8">
     <nav className="sticky top-0 z-50 flex justify-between items-center p-4 bg-white border-b border-gray-100 px-8 shadow-sm">
       <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
         <span className="font-black text-xl text-purple-600 tracking-tighter cursor-pointer">

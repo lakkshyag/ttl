@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { BookOpen, ChevronRight, PlayCircle, FileText, CheckCircle } from 'lucide-react';
 import api from '../utils/api';
 
@@ -7,6 +7,8 @@ export default function CourseView() {
   const { id } = useParams();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchCourse = async () => {
@@ -28,7 +30,9 @@ export default function CourseView() {
     </div>
   );
 
-  if (!course) return <div className="p-10">Course not found.</div>;
+  if (!course) {
+    navigate('/404', { replace: true });
+  }
 
   return (
     <div className="min-h-screen bg-white flex">
