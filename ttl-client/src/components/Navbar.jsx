@@ -1,13 +1,23 @@
 import { useAuth0 } from '@auth0/auth0-react';
 import { LogIn, LogOut, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function Navbar() {
-  const { loginWithRedirect, logout, isAuthenticated, user } = useAuth0();
+  const { loginWithRedirect, logout, isAuthenticated, user, isLoading } = useAuth0();
+
+  if (isLoading) {
+    return <nav></nav>
+  }
 
   return (
     // <nav className="flex justify-between items-center p-4 bg-white border-b border-gray-100 px-8">
     <nav className="sticky top-0 z-50 flex justify-between items-center p-4 bg-white border-b border-gray-100 px-8 shadow-sm">
-      <span className="font-black text-xl text-purple-600">TTL.</span>
+      <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <span className="font-black text-xl text-purple-600 tracking-tighter cursor-pointer">
+          TTL.
+        </span>
+      </Link>
+
       <div className="flex items-center gap-4">
         {!isAuthenticated ? (
           <button 

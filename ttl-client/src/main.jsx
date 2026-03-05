@@ -12,7 +12,11 @@ createRoot(document.getElementById('root')).render(
     authorizationParams={{
       redirect_uri: window.location.origin,
       audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+      // Add 'offline_access' to the scope to get Refresh Tokens
+      scope: "openid profile email offline_access"
     }}
+    useRefreshTokens={true}
+    cacheLocation="localstorage"
   >
     <App />
   </Auth0Provider>
