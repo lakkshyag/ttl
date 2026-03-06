@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Lesson = require('../models/Lesson');
 const Course = require('../models/Course');
 const Module = require('../models/Module'); 
@@ -5,6 +6,10 @@ const aiService = require('../services/aiService');
 
 exports.getLessonById = async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ error: "Invalid Lesson ID format" });
+    }
+
     const lesson = await Lesson.findById(req.params.id);
     if (!lesson) return res.status(404).json({ error: "Lesson not found" });
   

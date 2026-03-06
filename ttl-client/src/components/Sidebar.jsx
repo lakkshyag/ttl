@@ -40,11 +40,7 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 h-screen sticky top-0 p-4 hidden md:flex flex-col">
-      <Link to="/" className="flex items-center gap-2 mb-8 px-2">
-        <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">T</div>
-        <span className="font-black text-xl text-purple-600">TTL.</span>
-      </Link>
+    <aside className="w-64 shrink-0 bg-white border-r border-gray-200 h-screen sticky top-0 p-4 hidden md:flex flex-col">
 
       <div className="flex-1 overflow-y-auto">
         <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4 px-2">My Library</h3>
@@ -52,7 +48,7 @@ export default function Sidebar() {
           <div key={course._id} className="group flex items-center justify-between hover:bg-purple-50 rounded-xl px-2 transition-all">
             <Link to={`/course/${course._id}`} className="flex items-center gap-3 py-3 text-gray-700 font-medium truncate flex-1">
               <BookOpen size={18} className="text-purple-500 shrink-0" />
-              <span className="truncate">{course.title}</span>
+              <span className="truncate" title={course.title}>{course.title}</span>
             </Link>
             <button 
               onClick={(e) => handleDelete(e, course._id)}

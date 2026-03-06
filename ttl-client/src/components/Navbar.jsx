@@ -12,6 +12,7 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 flex justify-between items-center p-4 bg-white border-b border-gray-100 px-8 shadow-sm">
       <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">T</div>
         <span className="font-black text-xl text-purple-600 tracking-tighter cursor-pointer">
           TTL.
         </span>
