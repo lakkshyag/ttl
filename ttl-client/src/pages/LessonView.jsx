@@ -62,7 +62,7 @@ export default function LessonView() {
   if (!lesson) return <div className="p-10 text-center">Lesson not found.</div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
+    <div className="flex justify-center min-h-screen bg-gray-50 pb-20">
       <nav className="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10 flex justify-between items-center no-print">
         <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-600 hover:text-purple-600 font-medium">
           <ArrowLeft size={18} /> Back to Course
