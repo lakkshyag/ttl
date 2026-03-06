@@ -7,6 +7,10 @@ const aiService = require('../services/aiService');
 // @route   GET /api/courses/:id
 exports.getCourseById = async (req, res) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ error: "Invalid Course ID format" });
+    }
+
     const course = await Course.findById(req.params.id).populate({
       path: 'modules',
       populate: {
@@ -73,5 +77,45 @@ exports.generateCourse = async (req, res) => {
   } catch (error) {
     console.error(error);
     res.status(500).json({ success: false, message: "AI Generation failed." });
+  }
+};
+
+exports.getUserCourses = async (req, res) => {
+  try {    
+    const userId = req.auth.payload.sub; // This comes from the JWT
+    const courses = await Course.find({ creator: userId }).sort({ createdAt: -1 });
+    res.json({ success: true, data: courses });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+}
+
+exports.deleteCourse = async (req, res) => {
+  try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({ error: "Invalid Course ID format" });
+    }
+
+    const userId = req.auth.payload.sub;
+    const courseId = req.params.id;
+
+    // Ensure the course belongs to the person trying to delete it
+    const course = await Course.findOne({ _id: courseId, creator: userId });
+    if (!course) return res.status(404).json({ error: "Course not found or unauthorized" });
+
+    // Cleanup logic: Find all modules for this course
+    const modules = await Module.find({ course: courseId });
+    const moduleIds = modules.map(m => m._id);
+
+    // Delete all lessons belonging to those modules
+    await Lesson.deleteMany({ module: { $in: moduleIds } });
+    // Delete the modules
+    await Module.deleteMany({ course: courseId });
+    // Finally delete the course
+    await course.deleteOne();
+
+    res.json({ success: true, message: "Course and all related content deleted." });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 };
