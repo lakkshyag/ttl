@@ -10,7 +10,22 @@ exports.getLessonById = async (req, res) => {
       return res.status(400).json({ error: "Invalid Lesson ID format" });
     }
 
-    const lesson = await Lesson.findById(req.params.id);
+    const lesson = await Lesson.findById(req.params.id)
+      .populate({
+        path: 'module',
+        populate: {
+          path: 'course',
+          populate: {
+            path: 'modules',
+            populate: {
+              path: 'lessons',
+              model: 'Lesson',
+              select: 'title _id' 
+            }
+          }
+        }
+      });
+    
     if (!lesson) return res.status(404).json({ error: "Lesson not found" });
   
     if (lesson.content && lesson.content.length > 0) {

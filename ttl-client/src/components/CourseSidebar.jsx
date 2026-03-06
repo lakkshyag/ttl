@@ -20,7 +20,7 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
         {course.modules?.map((module, mIdx) => (
           <div key={module._id} className="mb-6">
             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">
-              Module {mIdx + 1}: {module.title}
+              {module.title}
             </h3>
             <div className="space-y-1">
               {module.lessons?.map((lesson) => (
@@ -34,7 +34,7 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
                   }`}
                 >
                   <PlayCircle className={`w-4 h-4 ${activeLessonId === lesson._id ? 'text-purple-600' : 'text-gray-400 group-hover:text-purple-500'}`} />
-                  <span className="truncate">{lesson.title}</span>
+                  <span className="truncate" title={lesson.title}>{lesson.title}</span>
                 </Link>
               ))}
             </div>
