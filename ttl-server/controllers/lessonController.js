@@ -1,31 +1,45 @@
-// controllers/lessonController.js
 const Lesson = require('../models/Lesson');
 const Course = require('../models/Course');
+const Module = require('../models/Module'); 
 const aiService = require('../services/aiService');
 
 exports.getLessonById = async (req, res) => {
   try {
-
-    console.log("gettin lesson by id: ");
     const lesson = await Lesson.findById(req.params.id);
     if (!lesson) return res.status(404).json({ error: "Lesson not found" });
+  
+    if (lesson.content && lesson.content.length > 0) {
+      return res.json({ success: true, data: lesson });
+    }
 
-    console.log("getting lesson by id: ");
+    if (!req.auth) {
+      return res.status(401).json({ 
+        success: false, 
+        message: "Authentication required to generate this lesson.",
+        needsAuth: true 
+      });
+    }
 
+    const parentModule = await Module.findOne({ lessons: lesson._id });
+    if (!parentModule) {
+      console.error("Module not found for lesson:", lesson._id);
+      return res.status(404).json({ error: "Parent module not found" });
+    }
 
     // Check if content needs to be generated (JIT Generation)
-    if (!lesson.content || lesson.content.length === 0) {
-      // We need the course title for context to make the AI smarter
-      const course = await Course.findOne({ "modules.lessons": lesson._id });
-      
-      const aiResponse = await aiService.generateLessonContent(
-        course ? course.title : "General Topic", 
-        lesson.title
-      );
+    // We need the course title for context to make the AI smarter
+    const course = await Course.findById(parentModule.course);    
+    // Pass the tags/context from the course to the AI
+    const contextStr = course.tags ? course.tags.join(", ") : course.title;
 
-      lesson.content = aiResponse.content;
-      await lesson.save();
-    }
+    const aiResponse = await aiService.generateLessonContent(
+      course ? course.title : "General Topic", 
+      lesson.title,
+      contextStr,
+    );
+
+    lesson.content = aiResponse.content;
+    await lesson.save();
 
     res.json({ success: true, data: lesson });
   } catch (err) {

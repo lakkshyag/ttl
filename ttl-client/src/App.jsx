@@ -7,7 +7,7 @@ import Navbar from './components/Navbar';
 
 function App() {
   return (
-    <Router>
+    <>
       <Navbar/>
       <div className="min-h-screen bg-gray-50">
         <Routes>
@@ -15,10 +15,11 @@ function App() {
           <Route path="/course/:id" element={<CourseView />} />
           <Route path="/lesson/:id" element={<LessonView />} />
 
+          
           <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
-    </Router>
+    </>
   );
 }
 

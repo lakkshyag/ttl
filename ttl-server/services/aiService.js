@@ -67,9 +67,6 @@ exports.generateSyllabus = async (topic) => {
       }]
     });
 
-    console.log("syllabus generated");
-    console.log("response: ", result);
-
     return parseGeminiResponse(result);
   } catch (error) {
     console.error("Syllabus Gen Error:", error);
@@ -78,10 +75,11 @@ exports.generateSyllabus = async (topic) => {
 };
 
 // 2. Generate Content for a specific lesson (On-demand)
-exports.generateLessonContent = async (courseTitle, lessonTitle) => {
+exports.generateLessonContent = async (courseTitle, lessonTitle, context) => {
   try {
     const prompt = `
       You are an expert teacher writing a lesson for a course on "${courseTitle}".
+      User's Specific Interest/Goal: "${context}".
       Write the detailed content for the lesson: "${lessonTitle}".
       
       Output MUST be a JSON object with a "content" array of blocks.
@@ -96,7 +94,7 @@ exports.generateLessonContent = async (courseTitle, lessonTitle) => {
     `;
 
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash", // Use the stable Gemini 3 Flash model
+      model: "gemini-2.5-flash", // use the best cost / perf model here;
       contents: [{
         role: "user",
         parts: [{

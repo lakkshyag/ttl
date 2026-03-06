@@ -6,4 +6,14 @@ const checkJwt = auth({
   tokenSigningAlg: 'RS256'
 });
 
-module.exports = { checkJwt };
+const optionalAuth = (req, res, next) => {
+  // If there's no Authorization header, just move to the controller as a guest
+  if (!req.headers.authorization) {
+    return next();
+  }
+
+  // If there IS a header, let the strict check validate it
+  return checkJwt(req, res, next);
+};
+
+module.exports = { checkJwt, optionalAuth };

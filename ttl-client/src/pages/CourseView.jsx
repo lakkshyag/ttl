@@ -24,7 +24,7 @@ export default function CourseView() {
     fetchCourse();
   }, [id]);
 
-  if (loading) return (
+  if (loading) return ( // TODO: get loader from LessonView and make it into a resuable thing
     <div className="flex items-center justify-center min-h-screen">
       <div className="animate-pulse text-purple-600 font-medium">Loading Syllabus...</div>
     </div>

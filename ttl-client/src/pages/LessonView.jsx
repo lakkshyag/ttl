@@ -1,36 +1,60 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added Loader2
+import { useAuth0 } from '@auth0/auth0-react';
 import LessonRenderer from '../components/LessonRenderer';
 import api from '../utils/api';
+import NeedsLogin from '../components/NeedsLogin';
 
 export default function LessonView() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [needsLogin, setNeedsLogin] = useState(false);
+  const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuth0();
 
   useEffect(() => {
+    if (isLoading) return;
+
     const fetchLesson = async () => {
       setLoading(true);
       try {
-        const res = await api.get(`/lessons/${id}`);
+        const config = {};
+        // Only try to get a token if we are definitely authenticated
+        if (isAuthenticated) {
+          try {
+            const token = await getAccessTokenSilently();
+            config.headers = { Authorization: `Bearer ${token}` };
+          } catch (tokenErr) {
+            console.error("Token acquisition failed", tokenErr);
+          }
+        }
+
+        const res = await api.get(`/lessons/${id}`, config);
         setLesson(res.data.data);
+        setNeedsLogin(false);
       } catch (err) {
-        console.error("Failed to fetch lesson", err);
+        console.error("Failed to fetch lesson: ", err);
+        if (err.response?.status === 401 || err.response?.data?.needsAuth) {
+          setNeedsLogin(true); // New state variable
+        }
       } finally {
         setLoading(false);
       }
     };
-    fetchLesson();
-  }, [id]);
+
+    if (id) fetchLesson();
+  }, [id, getAccessTokenSilently, isAuthenticated, isLoading]);
+
+  if (needsLogin) return <NeedsLogin />
 
   const downloadPDF = () => window.print();
 
-  if (loading) return (
+  if (loading) return ( // TODO: MAKE THIS LOADER A DYNAMIC REUSABLE COMPONENT
     <div className="flex flex-col items-center justify-center min-h-screen">
       <Loader2 className="animate-spin text-purple-600 w-12 h-12 mb-4" />
-      <h2 className="text-xl font-bold text-gray-800">AI is writing this lesson...</h2>
+      <h2 className="text-xl font-bold text-gray-800">AI is writing this lesson...</h2> 
       <p className="text-gray-500 mt-2 italic">Wait karlo, CHT (Convex Hull Trick) seekhna hai na?</p>
     </div>
   );
