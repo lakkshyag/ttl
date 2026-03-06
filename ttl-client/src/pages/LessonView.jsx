@@ -4,6 +4,7 @@ import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added 
 import { useAuth0 } from '@auth0/auth0-react';
 import CourseSidebar from '../components/CourseSidebar';
 import LessonRenderer from '../components/LessonRenderer';
+import DynamicLoader from '../components/DynamicLoader';
 import api from '../utils/api';
 import NeedsLogin from '../components/NeedsLogin';
 
@@ -57,16 +58,15 @@ export default function LessonView() {
 
   const downloadPDF = () => window.print();
 
-  if (loading) return ( // TODO: MAKE THIS LOADER A DYNAMIC REUSABLE COMPONENT
-    <div className="flex flex-col items-center justify-center min-h-screen">
-      <Loader2 className="animate-spin text-purple-600 w-12 h-12 mb-4" />
-      <h2 className="text-xl font-bold text-gray-800">AI is writing this lesson...</h2> 
-      <p className="text-gray-500 mt-2 italic">Wait karlo, CHT (Convex Hull Trick) seekhna hai na?</p>
+  if (loading) return (
+    <div className="flex-1 flex items-center justify-center">
+      <DynamicLoader topic={lesson?.title} type="lesson" />
     </div>
   );
 
-  if (!lesson) return <div className="p-10 text-center">Lesson not found.</div>;
-
+  if (!lesson) {
+    navigate('/404', { replace: true });
+  }
 
   const courseStructure = lesson.module.course;
   return (

@@ -37,7 +37,7 @@ export default function NotFound() {
       </div>
 
       <div className="mt-12 text-xs text-gray-400 uppercase tracking-widest font-semibold">
-        Teach To Learn (TTL) • 2026
+        Text To Learn (TTL) • 2026
       </div>
     </div>
   );

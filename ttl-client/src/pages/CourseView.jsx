@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CheckCircle } from 'lucide-react';
 import CourseSidebar from '../components/CourseSidebar';
+import DynamicLoader from '../components/DynamicLoader';
 import api from '../utils/api';
 
 export default function CourseView() {
@@ -25,9 +26,9 @@ export default function CourseView() {
     fetchCourse();
   }, [id]);
 
-  if (loading) return ( // TODO: get loader from LessonView and make it into a resuable thing
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="animate-pulse text-purple-600 font-medium">Loading Syllabus...</div>
+  if (loading) return (
+    <div className="flex-1 flex items-center justify-center">
+      <DynamicLoader topic={course?.title} type="syllabus" />
     </div>
   );
 
