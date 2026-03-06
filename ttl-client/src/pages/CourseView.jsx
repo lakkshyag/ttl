@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { BookOpen, ChevronRight, PlayCircle, FileText, CheckCircle } from 'lucide-react';
+import { ChevronRight, CheckCircle } from 'lucide-react';
+import CourseSidebar from '../components/CourseSidebar';
 import api from '../utils/api';
 
 export default function CourseView() {
@@ -37,34 +38,11 @@ export default function CourseView() {
   return (
     <div className="flex flex-1 h-[calc(100vh-64px)] overflow-hidden">
       {/* Sidebar Navigation */}
-      <aside className="w-80 shrink-0 border-r border-gray-200 h-screen sticky top-0 overflow-y-auto bg-gray-50/50 min-h">
-        <div className="p-6 border-b border-gray-200">
-          <Link to="/" className="text-sm text-purple-600 font-bold hover:underline">← Back to Generator</Link>
-          <h2 className="mt-4 font-bold text-gray-900 line-clamp-2">{course.title}</h2>
-        </div>
-        
-        <nav className="p-4">
-          {course.modules.map((module, mIdx) => (
-            <div key={module._id} className="mb-6">
-              <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">
-                Module {mIdx + 1}: {module.title}
-              </h3>
-              <div className="space-y-1">
-                {module.lessons.map((lesson) => (
-                  <Link
-                    key={lesson._id}
-                    to={`/lesson/${lesson._id}`}
-                    className="flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700 rounded-lg transition-colors group"
-                  >
-                    <PlayCircle className="w-4 h-4 text-gray-400 group-hover:text-purple-500" />
-                    <span className="truncate" title={lesson.title}>{lesson.title}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </nav>
-      </aside>
+      <CourseSidebar 
+        course={course} 
+        backLink="/" 
+        backLabel="Back to Generator" 
+      />
 
       {/* Main Content Area */}
       <main className='flex-1 overflow-y-auto bg-white'>

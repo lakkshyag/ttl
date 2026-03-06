@@ -1,0 +1,46 @@
+// components/CourseSidebar.jsx
+import { Link } from 'react-router-dom';
+import { PlayCircle, ChevronLeft } from 'lucide-react';
+
+export default function CourseSidebar({ course, activeLessonId, backLink, backLabel }) {
+  if (!course) return null;
+
+  return (
+    <aside className="w-80 shrink-0 border-r border-gray-200 h-full overflow-y-auto bg-gray-50/50 no-print">
+      {/* Back Button Section */}
+      <div className="p-6 border-b border-gray-200 sticky top-0 bg-gray-50/50 backdrop-blur-sm z-10">
+        <Link to={backLink} className="text-sm text-purple-600 font-bold hover:underline flex items-center gap-1">
+          <ChevronLeft size={16} /> {backLabel}
+        </Link>
+        <h2 className="mt-4 font-bold text-gray-900 line-clamp-2">{course.title}</h2>
+      </div>
+      
+      {/* Navigation */}
+      <nav className="p-4">
+        {course.modules?.map((module, mIdx) => (
+          <div key={module._id} className="mb-6">
+            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">
+              Module {mIdx + 1}: {module.title}
+            </h3>
+            <div className="space-y-1">
+              {module.lessons?.map((lesson) => (
+                <Link
+                  key={lesson._id}
+                  to={`/lesson/${lesson._id}`}
+                  className={`flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors group ${
+                    activeLessonId === lesson._id 
+                    ? 'bg-purple-100 text-purple-700 font-semibold' 
+                    : 'text-gray-700 hover:bg-purple-50 hover:text-purple-700'
+                  }`}
+                >
+                  <PlayCircle className={`w-4 h-4 ${activeLessonId === lesson._id ? 'text-purple-600' : 'text-gray-400 group-hover:text-purple-500'}`} />
+                  <span className="truncate">{lesson.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+    </aside>
+  );
+}
