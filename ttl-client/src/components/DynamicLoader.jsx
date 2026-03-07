@@ -40,8 +40,8 @@ export default function DynamicLoader({ topic, type = "lesson" }) {
         <div className="absolute inset-0 bg-purple-200 blur-2xl opacity-20 animate-pulse"></div>
       </div>
       
-      <h2 className="text-2xl font-bold text-gray-800 tracking-tight">{title}</h2>
-      <p className="text-gray-500 mt-3 italic text-center max-w-xs px-4">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-200 tracking-tight">{title}</h2>
+      <p className="text-gray-600 dark:text-gray-300 mt-3 italic text-center max-w-xs px-4">
         {funnyMessage}
       </p>
 

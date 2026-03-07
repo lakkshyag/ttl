@@ -19,7 +19,7 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
       <nav className="p-4">
         {course.modules?.map((module, mIdx) => (
           <div key={module._id} className="mb-6">
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 px-2">
+            <h3 className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-3 px-2">
               {module.title}
             </h3>
             <div className="space-y-1">
@@ -29,8 +29,8 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
                   to={`/lesson/${lesson._id}`}
                   className={`flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors group ${
                     activeLessonId === lesson._id 
-                    ? 'bg-purple-100 text-purple-700 font-semibold' 
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-purple-50 hover:text-purple-700 dark:hover:text-purple-300'
+                    ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-600 font-semibold' 
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-purple-100 dark:hover:bg-purple-900/30 hover:text-purple-600 dark:hover:text-purple-300'
                   }`}
                 >
                   <PlayCircle className={`w-4 h-4 ${activeLessonId === lesson._id ? 'text-purple-600' : 'text-gray-400 group-hover:text-purple-500'}`} />

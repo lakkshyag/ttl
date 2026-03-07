@@ -36,7 +36,7 @@ export default function Navbar() {
 
         <button
           onClick={() => setIsDark(!isDark)}
-          className="p-2 rounded-xl bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all border border-gray-200 dark:border-gray-800"
+          className="p-2 rounded-xl bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all border border-gray-200 dark:border-gray-800"
           aria-label="Toggle Dark Mode"
         >
           {isDark ? <Moon size={20} className="text-purple-300" /> : <Sun size={20} className="text-purple-700" />}

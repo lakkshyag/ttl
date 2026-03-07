@@ -51,7 +51,7 @@ export default function CourseView() {
 
         <div className="max-w-4xl mx-auto p-12 w-full">
           <div className="mb-8">
-            <span className="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full uppercase">Course Overview</span>
+            <span className="px-3 py-1 bg-purple-100 text-purple-600 text-xs font-bold rounded-full uppercase">Course Overview</span>
             <h1 className="text-4xl font-extrabold text-gray-900 dark:text-gray-200 mt-4 mb-6">{course.title}</h1>
             <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{course.description}</p>
           </div>
@@ -64,19 +64,19 @@ export default function CourseView() {
                   <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
                   <div>
                     <h4 className="font-bold text-gray-900 dark:text-gray-200">{module.title}</h4>
-                    <p className="text-sm text-gray-500">{module.lessons.length} Lessons</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-300">{module.lessons.length} Lessons</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-12 p-8 bg-purple-600 rounded-2xl text-white shadow-xl shadow-purple-200">
+          <div className="mt-12 p-8 bg-purple-600 rounded-2xl text-white shadow-xl shadow-purple-100 dark:shadow-purple-900">
             <h3 className="text-xl font-bold mb-2">Ready to start?</h3>
             <p className="text-purple-100 mb-6">Dive into the first lesson and begin your learning journey.</p>
             <Link 
               to={`/lesson/${course.modules[0].lessons[0]._id}`}
-              className="inline-flex items-center gap-2 bg-white dark:bg-gray-900 text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors"
+              className="inline-flex items-center gap-2 bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors"
             >
               Start First Lesson <ChevronRight className="w-5 h-5" />
             </Link>

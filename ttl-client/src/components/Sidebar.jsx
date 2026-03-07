@@ -46,7 +46,7 @@ export default function Sidebar() {
         <h3 className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider mb-4 px-2">My Library</h3>
         {courses.map(course => (
           <div key={course._id} className="group flex items-center justify-between hover:bg-purple-50 dark:hover:bg-purple-900/30 rounded-xl px-2 transition-all">
-            <Link to={`/course/${course._id}`} className="flex items-center gap-3 py-3 text-gray-600 dark:text-gray-300  hover:text-purple-700 dark:hover:text-purple-300 font-medium truncate flex-1">
+            <Link to={`/course/${course._id}`} className="flex items-center gap-3 py-3 text-gray-600 dark:text-gray-300  hover:text-purple-600 dark:hover:text-purple-300 font-medium truncate flex-1">
               <BookOpen size={18} className="text-purple-500 shrink-0" />
               <span className="truncate" title={course.title}>{course.title}</span>
             </Link>
