@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added Loader2
+import { useBreadcrumbs } from '../context/BreadcrumbContext';
 import { useAuth0 } from '@auth0/auth0-react';
 import CourseSidebar from '../components/CourseSidebar';
 import LessonRenderer from '../components/LessonRenderer';
@@ -15,11 +16,18 @@ export default function LessonView() {
   const [loading, setLoading] = useState(true);
   const [needsLogin, setNeedsLogin] = useState(false);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuth0();
+  const { setBreadcrumbs } = useBreadcrumbs();
 
   useEffect(() => {
-    console.log("lesson: ", lesson);
+    if (lesson) {
+      setBreadcrumbs([
+        { label: lesson.module.course.title, path: `/course/${lesson.module.course._id}` },
+        { label: lesson.module.title, path: '#' }, // Module usually doesn't have a page
+        { label: lesson.title, path: `/lesson/${lesson._id}` }
+      ]);
+    }
+    return () => setBreadcrumbs([]);
   }, [lesson]);
-
 
   useEffect(() => {
     if (isLoading) return;

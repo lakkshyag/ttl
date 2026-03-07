@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { Auth0Provider } from '@auth0/auth0-react';
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, useNavigate } from 'react-router-dom';
+import { BreadcrumbProvider } from './context/BreadcrumbContext';
 import App from './App'
 import './index.css'
 
@@ -25,8 +26,10 @@ const Auth0ProviderWithNavigate = ({ children }) => {
       onRedirectCallback={onRedirectCallback}
       useRefreshTokens={true}
       cacheLocation="localstorage"
-    >
-      {children}
+    > 
+      <BreadcrumbProvider>
+        {children}
+      </BreadcrumbProvider>
     </Auth0Provider>
   );
 };

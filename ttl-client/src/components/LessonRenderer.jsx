@@ -17,7 +17,7 @@ export default function LessonRenderer({ content }) {
           case 'heading':
             return <h2 key={index} className="text-2xl font-black text-gray-900 dark:text-gray-200 mt-8 mb-4">{block.text}</h2>;
           case 'paragraph':
-            return <p key={index} className="text-lg text-gray-600 dark:text-gray-300 dark:text-gray-300 leading-relaxed">{block.text}</p>;
+            return <p key={index} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{block.text}</p>;
           case 'code':
             return <CodeBlock key={index} text={block.text} language={block.language} />;
           case 'video':

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CheckCircle } from 'lucide-react';
+import { useBreadcrumbs } from '../context/BreadcrumbContext';
 import CourseSidebar from '../components/CourseSidebar';
 import DynamicLoader from '../components/DynamicLoader';
 import api from '../utils/api';
@@ -9,6 +10,7 @@ export default function CourseView() {
   const { id } = useParams();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { setBreadcrumbs } = useBreadcrumbs();
 
   const navigate = useNavigate();
 
@@ -25,6 +27,16 @@ export default function CourseView() {
     };
     fetchCourse();
   }, [id]);
+
+  useEffect(() => {
+    if (course) {
+      setBreadcrumbs([
+        { label: course.title, path: `/course/${course._id}` }
+      ]);
+    }
+    // Clear breadcrumbs on unmount
+    return () => setBreadcrumbs([]);
+  }, [course]);
 
   if (loading) return (
     <div className="flex-1 flex items-center justify-center">
