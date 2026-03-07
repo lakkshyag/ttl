@@ -6,13 +6,13 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
   if (!course) return null;
 
   return (
-    <aside className="w-80 shrink-0 border-r border-gray-200 h-full overflow-y-auto bg-gray-50/50 no-print">
+    <aside className="w-80 shrink-0 border-r border-gray-200 dark:bg-gray-800/800 h-full overflow-y-auto bg-gray-50/50 no-print">
       {/* Back Button Section */}
-      <div className="p-6 border-b border-gray-200 sticky top-0 bg-gray-50/50 backdrop-blur-sm z-10">
+      <div className="p-6 border-b border-gray-200 dark:bg-gray-800/800 sticky top-0 bg-gray-50/50 backdrop-blur-sm z-10">
         <Link to={backLink} className="text-sm text-purple-600 font-bold hover:underline flex items-center gap-1">
           <ChevronLeft size={16} /> {backLabel}
         </Link>
-        <h2 className="mt-4 font-bold text-gray-900 line-clamp-2">{course.title}</h2>
+        <h2 className="mt-4 font-bold text-gray-900 dark:text-gray-200 line-clamp-2">{course.title}</h2>
       </div>
       
       {/* Navigation */}
@@ -30,7 +30,7 @@ export default function CourseSidebar({ course, activeLessonId, backLink, backLa
                   className={`flex items-center gap-3 px-3 py-2 text-sm rounded-lg transition-colors group ${
                     activeLessonId === lesson._id 
                     ? 'bg-purple-100 text-purple-700 font-semibold' 
-                    : 'text-gray-700 hover:bg-purple-50 hover:text-purple-700'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-purple-50 hover:text-purple-700 dark:hover:text-purple-300'
                   }`}
                 >
                   <PlayCircle className={`w-4 h-4 ${activeLessonId === lesson._id ? 'text-purple-600' : 'text-gray-400 group-hover:text-purple-500'}`} />

@@ -46,24 +46,24 @@ export default function CourseView() {
       />
 
       {/* Main Content Area */}
-      <main className='flex-1 overflow-y-auto bg-white'>
+      <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
 
 
         <div className="max-w-4xl mx-auto p-12 w-full">
           <div className="mb-8">
             <span className="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full uppercase">Course Overview</span>
-            <h1 className="text-4xl font-extrabold text-gray-900 mt-4 mb-6">{course.title}</h1>
-            <p className="text-lg text-gray-600 leading-relaxed">{course.description}</p>
+            <h1 className="text-4xl font-extrabold text-gray-900 dark:text-gray-200 mt-4 mb-6">{course.title}</h1>
+            <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{course.description}</p>
           </div>
 
           <div className="grid gap-6">
-            <h2 className="text-2xl font-bold text-gray-900">What you'll learn</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-200">What you'll learn</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {course.modules.map((module) => (
-                <div key={module._id} className="p-5 border border-gray-100 rounded-xl bg-gray-50 flex gap-4">
+                <div key={module._id} className="p-5 border border-gray-100 rounded-xl bg-gray-50 dark:bg-gray-800 flex gap-4">
                   <CheckCircle className="w-6 h-6 text-green-500 shrink-0" />
                   <div>
-                    <h4 className="font-bold text-gray-900">{module.title}</h4>
+                    <h4 className="font-bold text-gray-900 dark:text-gray-200">{module.title}</h4>
                     <p className="text-sm text-gray-500">{module.lessons.length} Lessons</p>
                   </div>
                 </div>
@@ -76,7 +76,7 @@ export default function CourseView() {
             <p className="text-purple-100 mb-6">Dive into the first lesson and begin your learning journey.</p>
             <Link 
               to={`/lesson/${course.modules[0].lessons[0]._id}`}
-              className="inline-flex items-center gap-2 bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-50 transition-colors"
+              className="inline-flex items-center gap-2 bg-white dark:bg-gray-900 text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors"
             >
               Start First Lesson <ChevronRight className="w-5 h-5" />
             </Link>

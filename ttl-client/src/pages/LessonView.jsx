@@ -79,11 +79,11 @@ export default function LessonView() {
         backLabel="Back to Course" 
       />
 
-      <main className='flex-1 overflow-y-auto bg-white'>
+      <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
         <div className="max-w-4xl mx-auto mt-10 px-6">
-          <div className="bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+          <div className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
             <header className="mb-10 border-b border-gray-100 pb-8">
-              <h1 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">{lesson.title}</h1>
+              <h1 className="text-4xl font-black text-gray-900 dark:text-gray-200 mb-4 tracking-tight">{lesson.title}</h1>
               <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
                 <BookOpen size={16} /> <span>Personalized Learning Path</span>
               </div>
