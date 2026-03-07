@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
 
 @media print {
   /* Hide the Navbar and Sidebar */
@@ -33,4 +34,11 @@
 .animate-loading-bar {
   width: 100%;
   animation: loading-bar 2s infinite ease-in-out;
+}
+
+@layer base {
+  /* This makes the browser scrollbar match the theme */
+  html.dark {
+    color-scheme: dark;
+  }
 }
