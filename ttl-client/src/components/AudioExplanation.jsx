@@ -54,7 +54,7 @@ export const AudioExplanation = ({ text, id }) => {
       </button>
       <div className="flex-1">
         <p className="font-bold text-sm text-purple-900 dark:text-purple-200">
-          Audio Explainer <span className="text-xs font-normal opacity-70">(Hinglish)</span>
+          Audio Explainer <span className="text-xs font-normal opacity-70">(Summarize in Hinglish)</span>
         </p>
         {audioUrl ? (
           <audio src={audioUrl} controls className="h-8 mt-2 w-full max-w-xs" autoPlay />

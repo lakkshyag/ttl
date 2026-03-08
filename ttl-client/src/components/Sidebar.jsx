@@ -3,10 +3,13 @@ import { useAuth0 } from '@auth0/auth0-react';
 import { Link } from 'react-router-dom';
 import { BookOpen, Trash2, Plus } from 'lucide-react';
 import api from '../utils/api';
+import { ConfirmationModal } from './ConfirmationModal';
 
 export default function Sidebar() {
   const [courses, setCourses] = useState([]);
   const { getAccessTokenSilently, isAuthenticated } = useAuth0();
+  const [modalConfig, setModalConfig] = useState({ isOpen: false, courseId: null, courseTitle: '' });
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchMyCourses = async () => {
     if (!isAuthenticated) return;
@@ -21,22 +24,32 @@ export default function Sidebar() {
     }
   };
 
+  console.log("courses: ", courses)
+
   useEffect(() => { fetchMyCourses(); }, [isAuthenticated]);
 
-  const handleDelete = async (e, id) => {
-    e.preventDefault(); // Stop navigation to course
-    if (!window.confirm("Delete this course forever?")) return;
-    
+  const handleDeleteClick = (e, course) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setModalConfig({ isOpen: true, courseId: course._id, courseTitle: course.title });
+  };
+
+  const handleConfirmDelete = async () => {
+    setIsDeleting(true);
     try {
       const token = await getAccessTokenSilently();
-      await api.delete(`/courses/${id}`, {
+      await api.delete(`/courses/${modalConfig.courseId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      setCourses(courses.filter(c => c._id !== id));
+      setCourses(prev => prev.filter(c => c._id !== modalConfig.courseId));
+      setModalConfig({ ...modalConfig, isOpen: false });
     } catch (err) {
-      alert("Failed to delete");
+      alert("Delete failed");
+    } finally {
+      setIsDeleting(false);
     }
   };
+
 
   return (
     <aside className="w-64 shrink-0 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 h-screen sticky top-0 p-4 hidden md:flex flex-col">
@@ -51,7 +64,7 @@ export default function Sidebar() {
               <span className="truncate" title={course.title}>{course.title}</span>
             </Link>
             <button 
-              onClick={(e) => handleDelete(e, course._id)}
+              onClick={(e) => handleDeleteClick(e, course)}
               className="opacity-0 group-hover:opacity-100 p-2 text-gray-500 hover:text-red-500 transition-all"
             >
               <Trash2 size={16} />
@@ -59,6 +72,15 @@ export default function Sidebar() {
           </div>
         ))}
       </div>
+
+      <ConfirmationModal 
+        isOpen={modalConfig.isOpen}
+        isLoading={isDeleting}
+        title="Delete Course?"
+        message={`You're about to delete "${modalConfig.courseTitle || "this course"}". This is permanent!`}
+        onConfirm={handleConfirmDelete}
+        onClose={() => setModalConfig({ ...modalConfig, isOpen: false })}
+      />
 
       <Link to="/" className="mt-4 flex items-center gap-2 bg-purple-600 text-white p-3 rounded-xl font-bold justify-center hover:bg-purple-700 transition-all shadow-lg">
         <Plus size={20} /> New Course
