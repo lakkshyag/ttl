@@ -9,6 +9,7 @@ import DynamicLoader from '../components/DynamicLoader';
 import api from '../utils/api';
 import NeedsLogin from '../components/NeedsLogin';
 import LessonPDFExporter from '../components/LessonPDFExporter';
+import { AudioExplanation } from '../components/AudioExplanation';
 
 export default function LessonView() {
   const { id } = useParams();
@@ -31,6 +32,8 @@ export default function LessonView() {
     }
     return () => setBreadcrumbs([]);
   }, [lesson]);
+
+  console.log("lesson: ", lesson);
 
   useEffect(() => {
     if (isLoading) return;
@@ -101,6 +104,10 @@ export default function LessonView() {
               <div className='flex justify-between'>
                 <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
                   <BookOpen size={16} /> <span>Personalized Learning Path</span>
+                </div>
+
+                <div>
+                  <AudioExplanation text={lesson.audioScriptHinglish}/>
                 </div>
 
                 <div className="flex justify-end">

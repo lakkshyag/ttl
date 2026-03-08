@@ -59,6 +59,7 @@ exports.getLessonById = async (req, res) => {
     );
 
     lesson.content = aiResponse.content;
+    lesson.audioScriptHinglish = aiResponse.audioScriptHinglish;
     await lesson.save();
 
     res.json({ success: true, data: lesson });

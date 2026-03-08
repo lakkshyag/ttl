@@ -87,6 +87,10 @@ exports.generateLessonContent = async (courseTitle, lessonTitle, context) => {
       Output MUST be a JSON object with a "content" array of blocks.
       Block types: "heading", "paragraph", "code", "mcq", "video".
       
+      Include a field 'audioScriptHinglish' which is a ~100-word engaging summary 
+      of this lesson in Hinglish (Hindi mixed with English technical terms) 
+      suitable for a voice-over.
+
       CRITICAL: 
       1. Use the "code" block for examples (specify language like 'cpp' or 'python').
       2. The second block MUST be a "paragraph" providing an explanation of the concept.
@@ -101,7 +105,7 @@ exports.generateLessonContent = async (courseTitle, lessonTitle, context) => {
       4. { "type": "video", "query": "..." }
       5. { "type": "mcq", "question": "...", "options": ["A", "B", "C", "D"], "answer": 0 }
       
-      Return: { "content": [ { "type": "...", "text": "..." }, ... ] }
+      Return: { "content": [ { "type": "...", "text": "..." }, ... ], "audioScriptHinglish": "..."}
     `;
 
     const result = await ai.models.generateContent({

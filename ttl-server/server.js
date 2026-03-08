@@ -7,6 +7,7 @@ const connectDB = require('./config/db');
 const courseRoutes = require('./routes/courseRoutes');
 const lessonRoutes = require('./routes/lessonRoutes');
 const youtubeRoutes = require('./routes/youtubeRoutes');
+const ttsRoutes = require('./routes/ttsRoutes');
 
 // Load env vars
 
@@ -24,6 +25,7 @@ app.use(cors());
 app.use('/api/courses', courseRoutes);
 app.use('/api/lessons', lessonRoutes);
 app.use('/api/youtube', youtubeRoutes); // 
+app.use('/api/tts', ttsRoutes);
 
 // Basic health check route
 app.get('/', (req, res) => {

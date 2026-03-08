@@ -3,7 +3,11 @@ node_modules/
 
 # Environment variables (SECURITY)
 .env
+gen-lang-client-0408772472-884e4f8d225a.json
 
 # OS generated files
 .DS_Store
 Thumbs.db
+
+#self
+.gitignore
