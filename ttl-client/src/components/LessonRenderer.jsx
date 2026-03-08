@@ -15,10 +15,8 @@ export default function LessonRenderer({ content }) {
             return <p key={index} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{block.text}</p>;
           case 'code':
             return <CodeBlock key={index} language={block.language} code={block.code} />;
-          case 'video': {
-            console.log("found video");
+          case 'video':
             return <VideoBlock key={index} query={block.query} />;
-          }
           case 'mcq':
             return (
               <MCQBlock 

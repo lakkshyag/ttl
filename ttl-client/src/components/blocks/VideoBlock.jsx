@@ -9,21 +9,15 @@ export const VideoBlock = ({ query }) => {
   const [loading, setLoading] = useState(true);
   const { getAccessTokenSilently } = useAuth0();
 
-  console.log("videoid: ", videoId);
-
   useEffect(() => {
     const fetchVideo = async () => {
       try {
-        const token = await getAccessTokenSilently();
-        console.log("getting vide: ", token);
-    
+        const token = await getAccessTokenSilently();    
         const { data } = await api.get(`/youtube/search?query=${encodeURIComponent(query)}`, {
           headers: {
             Authorization: `Bearer ${token}`
           }
         });
-
-        console.log("data: ", data);
 
         setVideoId(data.videoId);
       } catch (err) {
@@ -44,7 +38,7 @@ export const VideoBlock = ({ query }) => {
   if (!videoId) return null;
 
   return (
-    <div className="my-10 space-y-4">
+    <div className="my-10 space-y-4 no-print">
       <div className="flex items-center gap-2 text-red-600 dark:text-red-400 font-bold mb-4">
         <Youtube /> <span>Recommended Video</span>
       </div>

@@ -20,7 +20,7 @@ export const MCQBlock = ({ question, options, answer }) => {
   };
 
   return (
-    <div className="my-8 p-6 border-2 border-purple-100 dark:border-purple-900/30 rounded-2xl bg-white dark:bg-gray-900 shadow-sm transition-all">
+    <div className="my-8 p-6 border-2 border-purple-100 dark:border-purple-900/30 rounded-2xl bg-white dark:bg-gray-900 shadow-sm transition-all no-print">
       <h4 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-6">{question}</h4>
       <div className="space-y-3">
         {options.map((option, i) => (

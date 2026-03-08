@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added Loader2
 import { useBreadcrumbs } from '../context/BreadcrumbContext';
@@ -8,6 +8,7 @@ import LessonRenderer from '../components/LessonRenderer';
 import DynamicLoader from '../components/DynamicLoader';
 import api from '../utils/api';
 import NeedsLogin from '../components/NeedsLogin';
+import LessonPDFExporter from '../components/LessonPDFExporter';
 
 export default function LessonView() {
   const { id } = useParams();
@@ -17,6 +18,8 @@ export default function LessonView() {
   const [needsLogin, setNeedsLogin] = useState(false);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuth0();
   const { setBreadcrumbs } = useBreadcrumbs();
+
+  const contentRef = useRef(null);
 
   useEffect(() => {
     if (lesson) {
@@ -64,8 +67,6 @@ export default function LessonView() {
 
   if (needsLogin) return <NeedsLogin />
 
-  const downloadPDF = () => window.print();
-
   if (loading) return (
     <div className="flex-1 flex items-center justify-center">
       <DynamicLoader topic={lesson?.title} type="lesson" />
@@ -89,11 +90,22 @@ export default function LessonView() {
 
       <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
         <div className="max-w-4xl mx-auto mt-10 px-6">
-          <div className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+
+          <div 
+            ref={contentRef}
+            id="printable-lesson-content"
+            className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100"
+          >
             <header className="mb-10 border-b border-gray-100 pb-8">
               <h1 className="text-4xl font-black text-gray-900 dark:text-gray-200 mb-4 tracking-tight">{lesson.title}</h1>
-              <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
-                <BookOpen size={16} /> <span>Personalized Learning Path</span>
+              <div className='flex justify-between'>
+                <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
+                  <BookOpen size={16} /> <span>Personalized Learning Path</span>
+                </div>
+
+                <div className="flex justify-end">
+                  <LessonPDFExporter lessonTitle={lesson.title} contentRef={contentRef} />
+                </div>
               </div>
             </header>
 
@@ -102,7 +114,7 @@ export default function LessonView() {
             
             <div className="mt-16 pt-8 border-t border-gray-100 text-center">
               <p className="text-sm text-gray-400 italic">
-                "Logic will get you from A to B. Imagination will take you everywhere." — AI Teacher
+                "Logic will get you from A to B. Imagination will take you everywhere." ~ Gurt (maybe) 
               </p>
             </div>
           </div>

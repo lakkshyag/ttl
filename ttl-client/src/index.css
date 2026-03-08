@@ -2,26 +2,35 @@
 @variant dark (&:where(.dark, .dark *));
 
 @media print {
-  /* Hide the Navbar and Sidebar */
-  nav, .no-print, aside {
+  /* 1. Hide the UI elements we don't want in the PDF */
+  nav, 
+  aside, 
+  .no-print,
+  button {
     display: none !important;
   }
 
-  /* Force the main content to take up 100% width */
+  /* 2. Ensure the lesson content takes up the whole page */
   main {
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 100% !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     overflow: visible !important;
   }
 
-  /* Hide scrollbars in the PDF */
+  /* 3. Force Light Mode for the PDF (Saves ink/looks better) */
   body {
-    overflow: visible !important;
-    height: auto !important;
+    background-color: white !important;
+    color: black !important;
+  }
+
+  /* 4. Ensure code blocks don't get cut off */
+  pre, code {
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
   }
 }
 
