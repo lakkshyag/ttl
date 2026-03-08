@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, CheckCircle } from 'lucide-react';
+import { ChevronRight, CheckCircle, Menu } from 'lucide-react';
 import { useBreadcrumbs } from '../context/BreadcrumbContext';
 import CourseSidebar from '../components/CourseSidebar';
 import DynamicLoader from '../components/DynamicLoader';
@@ -10,6 +10,7 @@ export default function CourseView() {
   const { id } = useParams();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { setBreadcrumbs } = useBreadcrumbs();
 
   const navigate = useNavigate();
@@ -53,6 +54,8 @@ export default function CourseView() {
       {/* Sidebar Navigation */}
       <CourseSidebar 
         course={course} 
+        isOpen={isSidebarOpen}
+        setIsOpen={setIsSidebarOpen}
         backLink="/" 
         backLabel="Back to Generator" 
       />
@@ -60,6 +63,17 @@ export default function CourseView() {
       {/* Main Content Area */}
       <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
 
+        <div className="md:hidden flex items-center p-4 border-b border-gray-100 dark:border-gray-800 sticky top-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-30">
+          <button 
+            onClick={() => setIsSidebarOpen(true)}
+            className="p-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-lg"
+            >
+            <Menu size={20} />
+          </button>
+          <span className="ml-4 font-bold text-gray-900 dark:text-white truncate">
+            {course.title}
+          </span>
+        </div>
 
         <div className="max-w-4xl mx-auto p-12 w-full">
           <div className="mb-8">

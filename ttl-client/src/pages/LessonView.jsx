@@ -16,6 +16,7 @@ export default function LessonView() {
   const navigate = useNavigate();
   const [lesson, setLesson] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [needsLogin, setNeedsLogin] = useState(false);
   const { getAccessTokenSilently, isAuthenticated, isLoading } = useAuth0();
   const { setBreadcrumbs } = useBreadcrumbs();
@@ -84,6 +85,8 @@ export default function LessonView() {
 
       <CourseSidebar 
         course={courseStructure} 
+        isOpen={isSidebarOpen}
+        setIsOpen={setIsSidebarOpen}
         activeLessonId={lesson._id}
         backLink={`/course/${courseStructure._id}`} 
         backLabel="Back to Course" 
@@ -91,7 +94,6 @@ export default function LessonView() {
 
       <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
         <div className="max-w-4xl mx-auto mt-10 px-6">
-
           <div 
             ref={contentRef}
             id="printable-lesson-content"
