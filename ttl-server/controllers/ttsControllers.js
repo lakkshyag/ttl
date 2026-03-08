@@ -1,5 +1,13 @@
 const { GoogleGenAI } = require("@google/genai");
+const cloudinary = require('cloudinary').v2;
 const ai = new GoogleGenAI({});
+
+cloudinary.config({ 
+  cloud_name: process.env.CLOUDINARY_NAME, 
+  api_key: process.env.CLOUDINARY_KEY, 
+  api_secret: process.env.CLOUDINARY_SECRET 
+});
+
 
 // Simple helper to create a WAV header for PCM data
 function encodeWav(pcmBuffer, sampleRate) {
@@ -21,13 +29,18 @@ function encodeWav(pcmBuffer, sampleRate) {
 }
 
 exports.generateAudio = async (req, res) => {
-  const { text } = req.body;
-  
+  const { text, lessonId } = req.body;
   if (!text) return res.status(400).json({ error: "Text is required" });
 
-  console.log("generating audio: ", text);
+  const Lesson = require('../models/Lesson');
 
   try {
+
+    const lesson = await Lesson.findById(lessonId);
+    if (lesson.audioUrl) {
+      return res.json({ url: lesson.audioUrl });
+    }
+
     const result = await ai.models.generateContent({
       model: "gemini-2.5-flash-preview-tts",
       contents: [{ parts: [{ text: `Say like your are explaning this: ${text}` }] }],
@@ -40,21 +53,32 @@ exports.generateAudio = async (req, res) => {
         },
       },
    });
-    // Gemini returns the audio in the first part of the response
+
     const audioPart = result.candidates[0].content.parts.find(p => p.inlineData);
     
     if (!audioPart) throw new Error("No audio data returned from Gemini");
 
     const pcmData = Buffer.from(audioPart.inlineData.data, 'base64');
 
-    // Helper to wrap PCM in a WAV header so the browser can play it
     const wavBuffer = encodeWav(pcmData, 24000); // Gemini usually outputs at 24kHz
 
-    res.set('Content-Type', 'audio/wav');
-    res.send(wavBuffer);
+    // Upload to Cloudinary
+    const uploadResult = await new Promise((resolve, reject) => {
+      const uploadStream = cloudinary.uploader.upload_stream(
+        { resource_type: 'video', public_id: `audio_${lessonId}`, format: 'wav' },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      );
+      uploadStream.end(wavBuffer);
+    });
 
+    lesson.audioUrl = uploadResult.secure_url;
+    await lesson.save();
+
+    res.json({ url: lesson.audioUrl });
   } catch (err) {
-    console.error("Gemini TTS Error:", err);
     res.status(500).json({ error: err.message });
   }
 };

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import api from '../utils/api';
 import { PlayCircle, Loader2, AlertCircle } from 'lucide-react';
-import { useAuth0 } from '@auth0/auth0-react'; // Need this for security
+import { useAuth0 } from '@auth0/auth0-react'; 
 
-export const AudioExplanation = ({ text }) => {
+export const AudioExplanation = ({ text, id }) => {
   const [audioUrl, setAudioUrl] = useState(null);
   const [loading, setLoading] = useState(false);
   const { getAccessTokenSilently } = useAuth0();
@@ -18,32 +18,23 @@ export const AudioExplanation = ({ text }) => {
     );
   }
 
-  console.log("text available for this lesson: ", text); // TODO: REMOVE;
-
   const handlePlay = async () => {
     if (audioUrl) return; 
     setLoading(true);
 
-    console.log("handle playing");
-
     try {
-      // 1. Get the secure token
       const token = await getAccessTokenSilently();
 
-      console.log("token: ", token);
-
-      // 2. Make the request with Authorization header
       const response = await api.post('/tts/generate', 
-        { text }, 
+        { text, lessonId: id }, 
         { 
-          responseType: 'blob',
           headers: {
             Authorization: `Bearer ${token}`
           }
         }
       );
-      
-      const url = URL.createObjectURL(response.data);
+
+      const url = response.data.url;
       setAudioUrl(url);
     } catch (err) {
       console.error("Audio generation failed:", err);

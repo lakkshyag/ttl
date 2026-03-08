@@ -5,6 +5,7 @@ const lessonSchema = new mongoose.Schema({
   content: { type: [mongoose.Schema.Types.Mixed], required: true }, // For text, code, quizzes, etc.
   isEnriched: { type: Boolean, default: false },
   audioScriptHinglish: String, 
+  audioUrl: String,
   module: { type: mongoose.Schema.Types.ObjectId, ref: "Module" }
 });
 

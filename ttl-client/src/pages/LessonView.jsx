@@ -33,8 +33,6 @@ export default function LessonView() {
     return () => setBreadcrumbs([]);
   }, [lesson]);
 
-  console.log("lesson: ", lesson);
-
   useEffect(() => {
     if (isLoading) return;
 
@@ -107,7 +105,7 @@ export default function LessonView() {
                 </div>
 
                 <div>
-                  <AudioExplanation text={lesson.audioScriptHinglish}/>
+                  <AudioExplanation text={lesson.audioScriptHinglish} id={id}/>
                 </div>
 
                 <div className="flex justify-end">
