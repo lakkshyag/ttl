@@ -10,8 +10,7 @@ function App() {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-800 flex flex-col">
       <Navbar/>
 
-      <div className="flex-1 flex">
-        
+      <div className="flex-1 flex">        
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/course/:id" element={<CourseView />} />

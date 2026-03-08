@@ -11,6 +11,8 @@ export default function Sidebar() {
   const [modalConfig, setModalConfig] = useState({ isOpen: false, courseId: null, courseTitle: '' });
   const [isDeleting, setIsDeleting] = useState(false);
 
+  
+
   const fetchMyCourses = async () => {
     if (!isAuthenticated) return;
     try {
@@ -23,8 +25,6 @@ export default function Sidebar() {
       console.error("Error fetching sidebar courses", err);
     }
   };
-
-  console.log("courses: ", courses)
 
   useEffect(() => { fetchMyCourses(); }, [isAuthenticated]);
 
