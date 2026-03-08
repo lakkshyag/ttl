@@ -43,16 +43,16 @@ exports.generateAudio = async (req, res) => {
 
     const result = await ai.models.generateContent({
       model: "gemini-2.5-flash-preview-tts",
-      contents: [{ parts: [{ text: `Say like your are explaning this: ${text}` }] }],
+      contents: [{ parts: [{ text: `Speak like your are explaning this: ${text}` }] }],
       config: {
         responseModalities: ['AUDIO'],
         speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Kore' },
-            },
+          voiceConfig: {
+            prebuiltVoiceConfig: { voiceName: 'Zubenelgenubi' },
+          },
         },
       },
-   });
+    });
 
     const audioPart = result.candidates[0].content.parts.find(p => p.inlineData);
     

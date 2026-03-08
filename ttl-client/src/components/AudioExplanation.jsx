@@ -59,7 +59,7 @@ export const AudioExplanation = ({ text, id }) => {
         {audioUrl ? (
           <audio src={audioUrl} controls className="h-8 mt-2 w-full max-w-xs" autoPlay />
         ) : (
-          <p className="text-xs text-purple-600/70">Click play to generate AI voice summary</p>
+          <p className="text-xs text-purple-600 dark:text-purple-300">Click play to generate AI voice summary</p>
         )}
       </div>
     </div>

@@ -98,11 +98,11 @@ export default function LessonView() {
             className="bg-white dark:bg-gray-900 p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100"
           >
             <header className="mb-10 border-b border-gray-100 pb-8">
-              <h1 className="text-4xl font-black text-gray-900 dark:text-gray-200 mb-4 tracking-tight">{lesson.title}</h1>
+              <div className="mb-4 flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
+                <BookOpen size={16} /> <span>Personalized Learning Path</span>
+              </div>
+              <h1 className="text-4xl font-black text-gray-900 dark:text-gray-200 mb-6 tracking-tight">{lesson.title}</h1>
               <div className='flex justify-between'>
-                <div className="flex items-center gap-2 text-purple-600 font-bold text-sm uppercase tracking-wider">
-                  <BookOpen size={16} /> <span>Personalized Learning Path</span>
-                </div>
 
                 <div>
                   <AudioExplanation text={lesson.audioScriptHinglish} id={id}/>
