@@ -100,12 +100,12 @@ export default function CourseView() {
           <div className="mt-12 p-8 bg-purple-600 rounded-2xl text-white shadow-xl shadow-purple-100 dark:shadow-purple-900">
             <h3 className="text-xl font-bold mb-2">Ready to start?</h3>
             <p className="text-purple-100 mb-6">Dive into the first lesson and begin your learning journey.</p>
-            <Link 
-              to={`/lesson/${course.modules[0].lessons[0]._id}`}
-              className="inline-flex items-center gap-2 bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors"
-            >
-              Start First Lesson <ChevronRight className="w-5 h-5" />
-            </Link>
+              <Link 
+                to={`/lesson/${course.modules[0].lessons[0]._id}`}
+                className="inline-flex items-center gap-2 bg-white text-purple-600 px-6 py-3 rounded-lg font-bold hover:bg-purple-100 transition-colors"
+              >
+                Start First Lesson <ChevronRight className="w-5 h-5" />
+              </Link>
           </div>
         </div>
 
