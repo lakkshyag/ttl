@@ -20,7 +20,11 @@ const app = express();
 app.use(express.json());
 
 // Enable CORS
-app.use(cors());
+app.use(cors({
+  origin: process.env.CLIENT_URL, // Add this to Render Env Vars (e.g., https://your-app.vercel.app)
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  credentials: true
+}));
 
 app.use('/api/courses', courseRoutes);
 app.use('/api/lessons', lessonRoutes);
