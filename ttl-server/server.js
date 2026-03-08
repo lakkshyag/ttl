@@ -20,7 +20,14 @@ const app = express();
 app.use(express.json());
 
 // Enable CORS
-app.use(cors());
+const corsOptions = {
+  // Use the env var you set in Render, or a fallback for local testing
+  origin: process.env.CLIENT_URL || "http://localhost:5173", 
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+app.use(cors(corsOptions));
 
 
 app.use('/api/courses', courseRoutes);
