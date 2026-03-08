@@ -1,6 +1,8 @@
 import { CodeBlock } from './blocks/CodeBlock';
 import { MCQBlock } from './blocks/MCQBlock';
 import { VideoBlock } from './blocks/VideoBlock';
+import ReactMarkdown from 'react-markdown';
+
 
 export default function LessonRenderer({ content }) {
   if (!content || !Array.isArray(content)) return null;
@@ -12,7 +14,13 @@ export default function LessonRenderer({ content }) {
           case 'heading':
             return <h2 key={index} className="text-2xl font-black text-gray-900 dark:text-gray-200 mt-8 mb-4">{block.text}</h2>;
           case 'paragraph':
-            return <p key={index} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{block.text}</p>;
+            return (
+              <div key={index} className="prose prose-lg prose-slate dark:prose-invert max-w-none mb-4">
+                <ReactMarkdown>
+                  {block.text}
+                </ReactMarkdown>
+              </div>
+            )
           case 'code':
             return <CodeBlock key={index} language={block.language} code={block.code} />;
           case 'video':

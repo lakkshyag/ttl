@@ -26,8 +26,6 @@ const parseGeminiResponse = (result) => {
     }
 
     const cleanJson = rawText.substring(startIdx, endIdx + 1);
-    console.log("clean json: ", cleanJson);
-
     return JSON.parse(cleanJson);
   } catch (error) {
     console.error("Parse Error. Raw text was:", rawText);
