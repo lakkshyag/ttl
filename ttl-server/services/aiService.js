@@ -26,6 +26,8 @@ const parseGeminiResponse = (result) => {
     }
 
     const cleanJson = rawText.substring(startIdx, endIdx + 1);
+    console.log("clean json: ", cleanJson);
+
     return JSON.parse(cleanJson);
   } catch (error) {
     console.error("Parse Error. Raw text was:", rawText);
@@ -83,13 +85,22 @@ exports.generateLessonContent = async (courseTitle, lessonTitle, context) => {
       Write the detailed content for the lesson: "${lessonTitle}".
       
       Output MUST be a JSON object with a "content" array of blocks.
-      Block types: "heading", "paragraph", "code", "mcq".
+      Block types: "heading", "paragraph", "code", "mcq", "video".
       
       CRITICAL: 
       1. Use the "code" block for examples (specify language like 'cpp' or 'python').
-      2. The second block MUST be a "paragraph" providing a Hinglish (Hindi + English) explanation of the concept.
-      3. End with one "mcq" block to test knowledge.
-
+      2. The second block MUST be a "paragraph" providing an explanation of the concept.
+      3. End with one "mcq" block to test knowledge. For "mcq", the "answer" MUST be the INTEGER INDEX of the correct option (0, 1, 2, or 3).
+      4. Provide exactly one "video" block with a highly specific educational search query.
+      5. Ensure the content is accurate for: ${lessonTitle}.
+      
+      Example:
+      1. { "type": "heading", "text": "..." }
+      2. { "type": "paragraph", "text": "..." }
+      3. { "type": "code", "language": "javascript", "code": "..." }
+      4. { "type": "video", "query": "..." }
+      5. { "type": "mcq", "question": "...", "options": ["A", "B", "C", "D"], "answer": 0 }
+      
       Return: { "content": [ { "type": "...", "text": "..." }, ... ] }
     `;
 
@@ -105,6 +116,7 @@ exports.generateLessonContent = async (courseTitle, lessonTitle, context) => {
         }
       }]
     });
+
     return parseGeminiResponse(result);
   } catch (error) {
     console.error("Lesson Content Gen Error:", error);

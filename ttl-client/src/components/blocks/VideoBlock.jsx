@@ -1,15 +1,30 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Youtube, Loader2 } from 'lucide-react';
+import { useAuth0 } from '@auth0/auth0-react';
+import api from '../../utils/api';
 
 export const VideoBlock = ({ query }) => {
   const [videoId, setVideoId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { getAccessTokenSilently } = useAuth0();
+
+  console.log("videoid: ", videoId);
 
   useEffect(() => {
     const fetchVideo = async () => {
       try {
-        const { data } = await axios.get(`/api/youtube/search?query=${encodeURIComponent(query)}`);
+        const token = await getAccessTokenSilently();
+        console.log("getting vide: ", token);
+    
+        const { data } = await api.get(`/youtube/search?query=${encodeURIComponent(query)}`, {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        console.log("data: ", data);
+
         setVideoId(data.videoId);
       } catch (err) {
         console.error("Video fetch failed", err);

@@ -1,11 +1,6 @@
 import { CodeBlock } from './blocks/CodeBlock';
 import { MCQBlock } from './blocks/MCQBlock';
-
-const VideoBlock = ({ url }) => (
-  <div className="my-6 aspect-video bg-gray-900 rounded-xl flex items-center justify-center text-white italic p-4 text-center">
-    Video Reference Placeholder: {url}
-  </div>
-);
+import { VideoBlock } from './blocks/VideoBlock';
 
 export default function LessonRenderer({ content }) {
   if (!content || !Array.isArray(content)) return null;
@@ -19,11 +14,20 @@ export default function LessonRenderer({ content }) {
           case 'paragraph':
             return <p key={index} className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">{block.text}</p>;
           case 'code':
-            return <CodeBlock key={index} text={block.text} language={block.language} />;
-          case 'video':
-            return <VideoBlock key={index} url={block.url} />;
+            return <CodeBlock key={index} language={block.language} code={block.code} />;
+          case 'video': {
+            console.log("found video");
+            return <VideoBlock key={index} query={block.query} />;
+          }
           case 'mcq':
-            return <MCQBlock key={index} {...block} />;
+            return (
+              <MCQBlock 
+                key={index} 
+                question={block.question} 
+                options={block.options} 
+                answer={block.answer} 
+              />
+            );
           default:
             return null;
         }

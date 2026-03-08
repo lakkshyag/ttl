@@ -8,7 +8,11 @@ exports.searchYouTube = async (req, res) => {
   const apiKey = process.env.YOUTUBE_API_KEY;
 
   if (!query) return res.status(400).json({ error: "Search query is required" });
-  if (!apiKey) return res.status(500).json({ error: "YouTube API key missing on server" });
+  if (!apiKey) {
+    // FALLBACK FOR TESTING WITHOUT API KEY
+    console.warn("YouTube API Key missing. Returning placeholder video.");
+    return res.json({ videoId: "dQw4w9WgXcQ" }); // (Rick Roll)
+  }
 
   // 1. Check Cache
   if (videoCache.has(query)) {
@@ -21,7 +25,7 @@ exports.searchYouTube = async (req, res) => {
       params: {
         part: 'snippet',
         q: `${query} educational tutorial`,
-        maxResults: 1,
+        maxResults: 3,
         type: 'video',
         videoEmbeddable: 'true',
         key: apiKey
@@ -37,7 +41,6 @@ exports.searchYouTube = async (req, res) => {
     // 3. Save to Cache & Return
     videoCache.set(query, videoId);
     res.json({ videoId });
-
   } catch (error) {
     console.error("YouTube Controller Error:", error.response?.data || error.message);
     res.status(500).json({ error: "Failed to fetch video from YouTube" });
