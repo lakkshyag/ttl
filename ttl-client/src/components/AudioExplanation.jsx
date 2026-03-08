@@ -18,14 +18,19 @@ export const AudioExplanation = ({ text }) => {
     );
   }
 
-  console.log("text available for this lesson: ", text);
+  console.log("text available for this lesson: ", text); // TODO: REMOVE;
 
   const handlePlay = async () => {
     if (audioUrl) return; 
     setLoading(true);
+
+    console.log("handle playing");
+
     try {
       // 1. Get the secure token
       const token = await getAccessTokenSilently();
+
+      console.log("token: ", token);
 
       // 2. Make the request with Authorization header
       const response = await api.post('/tts/generate', 
