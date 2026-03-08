@@ -46,7 +46,7 @@ export default function PromptForm() {
       if (err.response?.status === 401) {
         setError('Session expired or unauthorized. Please log in again.');
       } else {
-        setError('AI generation failed. Please try a different topic.');
+        setError('AI generation failed. Please try a different topic or try again later.');
       }
       console.error("Submission Error:", err);
     } finally {

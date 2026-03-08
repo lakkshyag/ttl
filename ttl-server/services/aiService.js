@@ -41,8 +41,15 @@ exports.generateSyllabus = async (topic) => {
       Provide a JSON object with a title, short description, and modules.
       Each module should have a title and a list of lessons (titles only).
       
-      Structure:
+      Validation Rules:
+      1. If the topic is nonsensical, harmful, or cannot be reasonably turned into an educational course, 
+         set "isValidTopic" to false and provide a helpful "errorMessage".
+      2. If the topic is valid, set "isValidTopic" to true and "errorMessage" to null.
+
+      Structure (Return ONLY this JSON):
       {
+        "isValidTopic": boolean,
+        "errorMessage": string | null,
         "title": "Course Title",
         "description": "Summary",
         "modules": [
@@ -67,7 +74,13 @@ exports.generateSyllabus = async (topic) => {
       }]
     });
 
-    return parseGeminiResponse(result);
+    const parsedResponse = parseGeminiResponse(result);
+    // Check validation on the backend before returning to frontend
+    if (!parsedResponse.isValidTopic) {
+      throw new Error(parsedResponse.errorMessage || "Invalid topic provided.");
+    }
+
+    return parsedResponse;
   } catch (error) {
     console.error("Syllabus Gen Error:", error);
     throw error;

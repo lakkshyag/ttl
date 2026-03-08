@@ -14,7 +14,7 @@ export default function Home() {
               Text-to-<span className="text-purple-600">Learn</span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-lg mx-auto">
-              Turn any topic into a structured multi-module course in seconds using Gemini 3 Flash.
+              Turn any topic into a structured multi-module course.
             </p>
           </div>
 
