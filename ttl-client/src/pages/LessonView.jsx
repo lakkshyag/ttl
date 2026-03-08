@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { FileDown, ArrowLeft, BookOpen, Loader2 } from 'lucide-react'; // Added Loader2
+import { BookOpen, Menu } from 'lucide-react'; // Added Loader2
 import { useBreadcrumbs } from '../context/BreadcrumbContext';
 import { useAuth0 } from '@auth0/auth0-react';
 import CourseSidebar from '../components/CourseSidebar';
@@ -93,6 +93,19 @@ export default function LessonView() {
       />
 
       <main className='flex-1 overflow-y-auto bg-white dark:bg-gray-900'>
+
+        <div className="md:hidden flex items-center p-4 border-b border-gray-100 dark:border-gray-800 sticky top-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-30">
+          <button 
+            onClick={() => setIsSidebarOpen(true)}
+            className="p-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-lg"
+            >
+            <Menu size={20} />
+          </button>
+          <span className="ml-4 font-bold text-gray-900 dark:text-white truncate">
+            {courseStructure.title}
+          </span>
+        </div>
+
         <div className="max-w-4xl mx-auto mt-10 px-6">
           <div 
             ref={contentRef}
