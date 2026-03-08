@@ -31,7 +31,7 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center text-white font-bold">T</div>
           <span className="font-black text-xl text-purple-600 tracking-tighter cursor-pointer">
-            TTL.
+            TTL
           </span>
         </Link>
 

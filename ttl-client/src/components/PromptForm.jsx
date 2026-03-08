@@ -61,7 +61,7 @@ export default function PromptForm() {
           <input
             type="text"
             className="w-full p-4 pr-12 text-lg border-2 border-purple-200 rounded-xl focus:ring-4 focus:ring-purple-100 focus:border-purple-500 outline-none transition-all shadow-sm"
-            placeholder="What do you want to learn today? (e.g. Intro to React)"
+            placeholder="What do you want to learn today? (e.g. String Hashing in C++)"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             disabled={loading}

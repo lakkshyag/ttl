@@ -22,7 +22,7 @@ export default function Home() {
 
           <div className="mt-12 flex gap-8 text-gray-400 text-sm">
             <div className="flex items-center gap-2">✓ 3-5 Modules</div>
-            <div className="flex items-center gap-2">✓ Hinglish Explanations</div>
+            <div className="flex items-center gap-2">✓ Hinglish Audio Explanations</div>
             <div className="flex items-center gap-2">✓ Video References</div>
           </div>
         </div>
